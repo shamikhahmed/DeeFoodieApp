@@ -12,6 +12,7 @@ import '../providers/discount_cards_provider.dart';
 import '../constants/discount_programs.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
+import '../theme/cap_motion.dart';
 import '../widgets/app_background.dart';
 import '../widgets/glass_surface.dart';
 import '../widgets/primary_button.dart';
@@ -133,9 +134,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Future<void> _next() async {
     if (!_canContinue) return;
     if (_page < _pageCount - 1) {
+      final noAnim = MediaQuery.of(context).disableAnimations;
       _pageController.nextPage(
-        duration: const Duration(milliseconds: 400),
-        curve: Curves.easeOutCubic,
+        duration: noAnim ? Duration.zero : CapMotion.page,
+        curve: CapMotion.ease,
       );
     } else {
       await _finish();
@@ -144,9 +146,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   void _back() {
     if (_page == 0) return;
+    final noAnim = MediaQuery.of(context).disableAnimations;
     _pageController.previousPage(
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeOutCubic,
+      duration: noAnim ? Duration.zero : CapMotion.sheet,
+      curve: CapMotion.ease,
     );
   }
 

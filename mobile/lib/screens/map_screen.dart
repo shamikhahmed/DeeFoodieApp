@@ -18,6 +18,7 @@ import '../providers/trails_provider.dart';
 import '../router/navigation.dart';
 import '../services/map_cache_service.dart';
 import '../theme/app_theme.dart';
+import '../theme/cap_motion.dart';
 import '../utils/area_match.dart';
 import '../utils/haptics.dart';
 import '../utils/map_cluster.dart';
@@ -427,7 +428,7 @@ class _MapPinState extends State<_MapPin> {
       onLongPress: widget.onLongPress,
       child: AnimatedScale(
         scale: _pressed ? 0.92 : 1,
-        duration: const Duration(milliseconds: 120),
+        duration: CapMotion.press,
         curve: Curves.easeOutCubic,
         child: Opacity(
           opacity: widget.visited ? 1 : 0.55,
