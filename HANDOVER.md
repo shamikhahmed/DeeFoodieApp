@@ -104,7 +104,7 @@ No real auth yet. `CurrentUserMiddleware` (`api/src/auth/current-user.middleware
 
 ## Gotchas
 
-- **Ports are non-default.** Postgres is 5435, Redis is 6380, because this machine already has other projects (TradePulse, TS360) squatting 5432/5434/6379. If something can't connect, check the port first, not the container.
+- **Ports are non-default.** Postgres is 5435, Redis is 6380, because this machine already has other projects squatting 5432/5434/6379. If something can't connect, check the port first, not the container.
 - **Prisma is pinned to v5**, not the latest v7. Prisma 7 changed to a `prisma.config.ts`-driven datasource setup that broke `migrate`/`validate` with the old schema-file `url =` syntax. Didn't want to fight a brand-new API mid-scaffold. Revisit the upgrade later if it matters.
 - **`geo` and `boundary` fields are Prisma `Unsupported(...)` types** (PostGIS geography columns). They can't be set through normal `prisma.eatery.create()` — Prisma excludes `Unsupported` fields from generated input types entirely. Set them via `prisma.$executeRawUnsafe(...)` right after the row is created (see `api/prisma/seed.ts` for the pattern).
 - **No real hosting yet.** API only runs on localhost. Locked decision was to use an ngrok tunnel as a stopgap so the app is reachable from restaurants (outside home wifi) — not yet set up. When ngrok's rotating free URLs get annoying, that's the trigger to finally pick real hosting (Railway/Render/Supabase were the shortlisted options).
